@@ -103,7 +103,7 @@ set (DOM_HEADERS
     xsd.h
 )
 
-add_library(kmldom SHARED
+add_library(kmldom
     ${DOM_SOURCES}
     ${DOM_HEADERS}
 )

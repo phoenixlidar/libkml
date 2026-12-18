@@ -70,7 +70,7 @@ set (ENGINE_HEADERS
     update_processor.h
 )
 
-add_library(kmlengine SHARED
+add_library(kmlengine
     ${ENGINE_SOURCES}
     ${ENGINE_HEADERS}
 )

@@ -46,7 +46,7 @@ set (BASE_HEADERS
     zip_file.h
 )
 
-add_library (kmlbase SHARED
+add_library (kmlbase
     ${BASE_SOURCES}
     ${BASE_HEADERS}
 )

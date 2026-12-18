@@ -29,7 +29,7 @@ set (CONVENIENCE_HEADERS
     kmz_check_links.h
 )
 
-add_library(kmlconvenience SHARED
+add_library(kmlconvenience
     ${CONVENIENCE_SOURCES}
     ${CONVENIENCE_HEADERS}
 )
