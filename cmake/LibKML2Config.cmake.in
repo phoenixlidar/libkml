@@ -4,7 +4,7 @@ set(LibKML2_VERSION @LibKML_VERSION@)
 
 include(CMakeFindDependencyMacro)
 find_dependency (expat CONFIG)
-find_dependency (minizip)
+find_dependency (minizip CONFIG NAMES minizip minizip-ng)
 find_dependency (ZLIB)
 find_dependency (uriparser)
 find_dependency (CURL)

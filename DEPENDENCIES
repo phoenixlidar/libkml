@@ -5,14 +5,15 @@ If you have trouble building, create an issue on github.com/libkml/libkml
 
 
 Required:
-cmake: www.cmake.org >= 2.8
-g++: version >= 4.4
-expat: expat.sourceforge.net version >= 2.1.0 (optional)
-zlib: www.zlib.net version >= 1.2.8  (optional)
-boost: www.boost.org   version >= 1.55.0  (optional)
-uriparser >= 0.7.5  (optional)
-minizip: >= 1.2.8  (optional)
-googletest: http://googletest.googlecode.com >= 1.7.0  (optional. if testing is enabled)
+cmake: www.cmake.org >= 3.14
+C++17 compiler
+expat: expat.sourceforge.net version >= 2.1.0
+zlib: www.zlib.net version >= 1.2.8
+uriparser >= 0.7.5
+minizip: found as a CMake package named minizip or minizip-ng. Either zlib's
+  contrib/minizip (zlib >= 1.3.2 built with ZLIB_BUILD_MINIZIP=ON, or vcpkg's
+  minizip port) or minizip-ng >= 4, which libkml uses through mz_compat.h.
+googletest: github.com/google/googletest >= 1.7.0 (only if testing is enabled)
 
 Optional:
 java: java.sun.com 1.5.0_13, 1.6.0_04
@@ -20,7 +21,7 @@ python: www.python.org 2.7
 swig: www.swig.org 3.0
 
 Development:
-cmake: www.cmake.org >= 2.8
+cmake: www.cmake.org >= 3.14
 
 
 NOTE: This file will be changed to markdown or RST soon..

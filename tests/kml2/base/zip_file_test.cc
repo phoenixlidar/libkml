@@ -30,7 +30,11 @@
 #include "kml2/base/file.h"
 #include "kml2/base/tempfile.h"
 #include "gtest/gtest.h"
-#include "minizip/zip.h"
+// MINIZIP::minizip puts minizip's own include/minizip directory on the path,
+// so <zip.h> is zlib's contrib header or minizip-ng's compat shim, whichever
+// libkml links. zlib.h supplies Z_DEFLATED, which the shim does not include.
+#include <zip.h>
+#include <zlib.h>
 
 // The following define is a convenience for testing inside Google.
 #ifdef GOOGLE_INTERNAL
@@ -271,14 +275,21 @@ TEST_F(ZipFileTest, TestAddEntryBad) {
 }
 
 TEST_F(ZipFileTest, TestBadPkZipData) {
-  // Some ZIP files created with new zip-creation tools can't be uncompressed
-  // by our underlying minizip library. Assert sane behavior.
+  // bad-pk-data.kmz is a Zip64 archive: its local header stores both sizes as
+  // 0xFFFFFFFF and the real ones in the Zip64 extra field. Readers without
+  // Zip64 support take the placeholder as a 4 GB entry and refuse it; minizip
+  // reads the real 511 bytes of doc.kml.
   const string kBadKmz = string(DATADIR) + "/kmz/bad-pk-data.kmz";
   string zip_file_data;
   ASSERT_TRUE(File::ReadFileToString(kBadKmz, &zip_file_data));
   ASSERT_FALSE(zip_file_data.empty());
   zip_file_.reset(ZipFile::OpenFromString(zip_file_data));
-  ASSERT_FALSE(zip_file_->GetEntry("doc.kml", nullptr));
+  string kml_data;
+  ASSERT_TRUE(zip_file_->GetEntry("doc.kml", &kml_data));
+  ASSERT_EQ(static_cast<size_t>(511), kml_data.size());
+  ASSERT_EQ(0, kml_data.find("<?xml version=\"1.0\" encoding=\"UTF-8\"?>"));
+  ASSERT_NE(string::npos, kml_data.find("<name>Broken Bow Nebraska</name>"));
+  ASSERT_NE(string::npos, kml_data.find("</kml>"));
 }
 
 TEST_F(ZipFileTest, TestBadTooLarge) {
@@ -323,9 +334,8 @@ TEST_F(ZipFileTest, TestMaxUncompressedSize) {
 }
 
 TEST_F(ZipFileTest, TestMinizipOverflow) {
-  // These files previously crashed libkml due to the underlying minizip
-  // libraries implementation of mem_read which could hand a negative
-  // size to memcpy.
+  // These corrupted KMZs once crashed libkml: its in-memory zip reader could
+  // pass memcpy a negative size. Opening them must fail cleanly, not crash.
   const char* kDefaultKml = "kmlsamples.kml";
 
   const string kOverflowBadOffset = string(DATADIR) +

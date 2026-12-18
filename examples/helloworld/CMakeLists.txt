@@ -1,5 +1,5 @@
 add_library(helloutil STATIC print.cc)
-target_link_libraries(helloutil LibKML2::kmldom ${MINIZIP_LIBRARY})
+target_link_libraries(helloutil LibKML2::kmldom)
 
 set (DOM_EXAMPLES
     createkml

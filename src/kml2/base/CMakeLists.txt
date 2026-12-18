@@ -17,8 +17,6 @@ set (BASE_SOURCES
     xml_namespaces.cc
     zip_file.cc
     $<$<BOOL:${IS_WIN}>:contrib/strptime.c>
-    contrib/minizip/iomem_simple.c
-    contrib/minizip/unzip.c
 )
 
 set (BASE_HEADERS
@@ -46,8 +44,6 @@ set (BASE_HEADERS
     xml_namespaces.h
     xmlns.h
     zip_file.h
-    contrib/minizip/iomem_simple.h
-    contrib/minizip/unzip.h
 )
 
 add_library (kmlbase SHARED
@@ -65,11 +61,9 @@ set_target_properties (kmlbase PROPERTIES
 )
 
 target_compile_definitions (kmlbase
-    PRIVATE NOUNCRYPT
     PRIVATE $<$<BOOL:${CYGWIN}>:_GNU_SOURCE=1>
     PRIVATE $<$<BOOL:${MSVC}>:UNICODE _UNICODE>
     PRIVATE $<$<BOOL:${IS_MINGW}>:UNICODE _UNICODE>
-    PRIVATE $<$<BOOL:${ORIG_MINIZIP}>:ORIG_MINIZIP=1>
 )
 
 target_compile_options (kmlbase
@@ -78,7 +72,6 @@ target_compile_options (kmlbase
 )
 
 target_include_directories (kmlbase
-    PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/contrib
     PUBLIC $<BUILD_INTERFACE:${LibKML_SOURCE_DIR}/src>
     PUBLIC $<INSTALL_INTERFACE:${CMAKE_INSTALL_INCLUDEDIR}>
 )

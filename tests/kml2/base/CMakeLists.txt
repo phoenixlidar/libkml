@@ -18,6 +18,7 @@ set (TESTS
     xmlns
     uri_parser
     expat_parser
+    zip_file
 )
 
 if (MINGW)
@@ -34,4 +35,3 @@ endforeach (TEST ${TESTS})
 
 #color32
 #net_cache
-#zip_file
