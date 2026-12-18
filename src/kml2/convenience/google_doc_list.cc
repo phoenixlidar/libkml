@@ -30,9 +30,7 @@
 #include "kml2/convenience/atom_util.h"
 #include "kml2/convenience/http_client.h"
 
-#ifdef _WIN32
-#include <windows.h>
-#endif
+#include <cstdlib>
 
 namespace kmlconvenience {
 inline namespace v2 {
@@ -67,28 +65,9 @@ const char* GoogleDocList::get_metafeed_uri() {
 }
 
 static string GetScope() {
-#if defined(_WIN32) && not defined(__MINGW32__)
-  DWORD bufferSize = 65535; //Limit according to http://msdn.microsoft.com/en-us/library/ms683188.aspx
-  std::wstring buff;
-  buff.resize(bufferSize);
-  bufferSize = GetEnvironmentVariableW(L"GOOGLE_DOC_LIST_SCOPE", &buff[0], bufferSize);
-  if (!bufferSize) {
-    //error getting env variable
-    return "";
-  }
-  else {
-    buff.resize(bufferSize);
-    size_t s = buff.size();
-    string str(static_cast<int>(s+1), 0);
-    WideCharToMultiByte(CP_ACP, 0, buff.c_str(), static_cast<int>(s), &str[0],
-			static_cast<int>(s), nullptr, nullptr);
-    return str.c_str();
-  }
-#else  
-  if (const char* scope = getenv("GOOGLE_DOC_LIST_SCOPE")) {
+  if (const char* scope = std::getenv("GOOGLE_DOC_LIST_SCOPE")) {
     return scope;
   }
-#endif
   return kScope;
 }
 
